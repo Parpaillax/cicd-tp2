@@ -19,9 +19,10 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: ${{ matrix.python-version }}
+          cache: 'pip'
       # You can test your matrix by printing the current Python version
       - name: Instal requirements
-        run: python -m venv venv && source venv/bin/activate && pip install -r requirements.txt && pytest --version
+        run: pip install -r requirements.txt && pytest --version
       - name: Check manually
         run: python -c "from src.calculator import Calculator; c = Calculator(); print(c.add(5, 3))"
       - name: Run IA test
