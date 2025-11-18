@@ -1,5 +1,5 @@
 """
-Module Calculator - Application simple pour démonstration des tests IA
+Module Calculator - Application simple pour démonstration des tests IA 
 """
 
 class Calculator:
