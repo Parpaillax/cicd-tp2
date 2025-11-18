@@ -1,0 +1,1 @@
+✅ Baseline créée: /home/parp/Documents/cicd-tp2/screenshots/baseline/initial_state.png

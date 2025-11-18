@@ -1,0 +1,28 @@
+name: CI - Tests Automatisés avec IA
+
+on:
+  push:
+    branches: [ olivier ]  # Quelles branches ?
+
+jobs:
+  test-and-analyze:
+    name: Tests + Analyse IA
+    runs-on: ubuntu-latest  # Quel OS ?
+    
+    strategy:
+      matrix:
+        python-version: ['3.11']  # Quelle version ?
+    
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+      # You can test your matrix by printing the current Python version
+      - name: Instal requirements
+        run: python -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+      - name: Check manually
+        run: python -c "from src.calculator import Calculator; c = Calculator(); print(c.add(5, 3))"
+      - name: Run IA test
+        run: pytest tests/generated/test_calculator_generated.py -v
